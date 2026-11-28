@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Eleken / Sadiul Alam</title>
+  <meta name="description" content="Send us an email or book a call if you want to start a product growth or SEO architecture project.">
+  <link rel="icon" type="image/svg+xml" href="https://sadiulalam.com/wp-content/themes/sadiul-growth-theme/assets/images/favicon.svg">
+
+  <!-- Official Eleken CDN Fonts -->
+  <style>
+    @font-face {
+      font-family: 'Regolapro';
+      src: url('https://cdn.prod.website-files.com/5e8b3356a5a8f5321855bbe7/5f34fe7ebb003fdf7db8d992_RegolaPro-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Regolapro';
+      src: url('https://cdn.prod.website-files.com/5e8b3356a5a8f5321855bbe7/5f34fe7e8da2e40e78c714e4_RegolaPro-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Regolapro';
+      src: url('https://cdn.prod.website-files.com/5e8b3356a5a8f5321855bbe7/5f34031b8da2e470e0c46dd8_RegolaPro-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Variable Local';
+      src: url('https://cdn.prod.website-files.com/5e8b3356a5a8f5321855bbe7/6a58dea74a0ee6da55b738ac_Inter-Variable-Local.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --canvas: #f9f7f3;             /* Warm paper background */
+      --white: #ffffff;              /* Elevated card surfaces */
+      --ink: #1d1e22;                /* Primary charcoal black */
+      --ink-hover: #393a3f;
+      --body: #615d55;               /* Exact Eleken editorial body gray */
+      --muted: #8e8a82;
+      --border: #e4dfd5;             /* Warm hairline divider */
+      --border-input: #ebe6dc;
+      --input-bg: #f9f7f3;
+      --accent: #eb681e;             /* Eleken orange accent */
+
+      /* Typography Stacks */
+      --font-heading: 'Regolapro', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: 'Inter Variable Local', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       NAVIGATION
+       ========================================================================== */
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      margin-bottom: 24px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo-long {
+      display: inline-block;
+    }
+
+    .brand-logo-short {
+      display: none;
+    }
+
+    .brand-logo-short .anthropic-slash {
+      display: inline-block;
+      width: 11px;
+      height: 16px;
+      margin-left: 2px;
+      vertical-align: -2px;
+      fill: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--body);
+    }
+
+    .nav-link.active {
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, transform 0.15s;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink-hover);
+    }
+
+    .btn-arrow-icon {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+
+    .btn:hover .btn-arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       EXACT ELEKEN BREADCRUMBS
+       ========================================================================== */
+    .breadcrumbs-list-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 20px;
+    }
+
+    .breadcrumbs-list {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       HERO (TITLE & BRIEF)
+       ========================================================================== */
+    .contact-hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 56px;
+    }
+
+    .contact-hero h1 {
+      font-family: var(--font-heading);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .contact-hero p {
+      font-size: 17px;
+      color: var(--body);
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero h1 {
+        font-size: 32px;
+      }
+      .contact-hero p {
+        font-size: 15px;
+      }
+      .contact-hero {
+        margin-bottom: 36px;
+      }
+    }
+
+    .breadcrumbs-link {
+      color: var(--body);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .breadcrumbs-link:hover {
+      color: var(--ink);
+    }
+
+    .breadcrumbs-divider {
+      color: #ccc7bc;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .breadcrumbs-item.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       EXACT ELEKEN 2-COLUMN CONTACT ROW (.subscribe-row)
+       ========================================================================== */
+    .subscribe-row {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 56px;
+      align-items: start;
+      margin-bottom: 120px;
+    }
+
+    /* LEFT SIDE: TESTIMONIAL / CREDIBILITY CARD */
+    .slider-testimonail-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 12px;
+    }
+
+    .card-testim-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .quote-icon-svg {
+      width: 32px;
+      height: 32px;
+      fill: #1d1e22;
+      opacity: 0.15;
+      margin-bottom: 20px;
+    }
+
+    .quote-text {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #eee9df;
+    }
+
+    .author-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .author-title {
+      font-size: 13px;
+      color: var(--body);
+    }
+
+    /* DIRECT CHANNELS UNDER QUOTE */
+    .direct-contacts-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 4px;
+    }
+
+    .direct-header {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .direct-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .direct-channel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .direct-channel-btn:hover {
+      background: #f4efe6;
+      border-color: #cfc8ba;
+    }
+
+    .direct-channel-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .sla-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--body);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    .sla-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    /* RIGHT SIDE: EXACT ELEKEN FORM (.subscribe-box .wrap-bg) */
+    .subscribe-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group-input {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group-input.full {
+      margin-bottom: 18px;
+    }
+
+    .contact-us-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .contact-us-input,
+    .contact-us-select,
+    .contact-us-textarea {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      background: var(--input-bg);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-us-input::placeholder,
+    .contact-us-textarea::placeholder {
+      color: #999999;
+    }
+
+    .contact-us-input:focus,
+    .contact-us-select:focus,
+    .contact-us-textarea:focus {
+      background: #ffffff;
+      border-color: #f0cdb4;
+      box-shadow: 0 0 0 2px rgba(235, 104, 30, 0.15);
+    }
+
+    .contact-us-textarea {
+      height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .contact-us-select {
+      height: 44px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d1e22' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 36px;
+    }
+
+    .submit-button-wrap {
+      margin-top: 24px;
+    }
+
+    .submit-call-btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .privacy-disclaimer {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .privacy-disclaimer a {
+      color: var(--body);
+      text-decoration: underline;
+    }
+
+    /* Success message */
+    .form-success-box {
+      display: none;
+      padding: 24px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .form-success-box.active {
+      display: block;
+    }
+
+    .success-h {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    .success-p {
+      font-size: 13.5px;
+      color: #047857;
+    }
+
+    /* ==========================================================================
+       TRIAL CTA BOX
+       ========================================================================== */
+    .trial-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 64px 48px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 96px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    }
+
+    .trial-title {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--ink);
+      max-width: 720px;
+    }
+
+    .trial-desc {
+      font-size: 16px;
+      color: var(--body);
+      max-width: 680px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 64px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-desc {
+      font-size: 13.5px;
+      color: var(--body);
+      line-height: 1.55;
+      margin-bottom: 20px;
+      max-width: 300px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .social-link:hover {
+      background: #f0eee8;
+      border-color: #cfccc2;
+    }
+
+    .social-link svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--body);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--body);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .subscribe-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .site-footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .brand-logo-long {
+        display: none;
+      }
+
+      .brand-logo-short {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .form-group-row {
+        grid-template-columns: 1fr;
+      }
+
+      .subscribe-box {
+        padding: 28px 20px;
+      }
+
+      .card-testim-wrap {
+        padding: 28px 20px;
+      }
+
+      .quote-text {
+        font-size: 19px;
+      }
+
+      .reviews-header h2 {
+        font-size: 30px;
+      }
+
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- NAVIGATION -->
+    <nav class="site-nav">
+      <a href="index.html" class="brand-logo" aria-label="Sadiul Alam">
+        <span class="brand-logo-long">Sadiul Alam</span>
+        <span class="brand-logo-short" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+      </a>
+      <div class="nav-links">
+        <a href="case-studies/" class="nav-link">Case studies</a>
+        <a href="eleken-styleguide.html#narrative" class="nav-link">Why us</a>
+        <a href="eleken-styleguide.html#reasons" class="nav-link">Services</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+        <a href="#booking" class="btn btn-primary">Book a call</a>
+      </div>
+    </nav>
+
+    <!-- EXACT ELEKEN BREADCRUMBS (CENTERED) -->
+    <nav aria-label="Breadcrumb" class="breadcrumbs-list-wrap">
+      <ol class="breadcrumbs-list">
+        <li class="breadcrumbs-item"><a href="index.html" class="breadcrumbs-link">Home</a></li>
+        <li class="breadcrumbs-divider" aria-hidden="true">/</li>
+        <li class="breadcrumbs-item active" aria-current="page">Contact Us</li>
+      </ol>
+    </nav>
+
+    <!-- HERO: TITLE & BRIEF (CENTERED) -->
+    <header class="contact-hero">
+      <h1>Let's discuss your product's organic growth</h1>
+      <p>
+        Whether you need an embedded growth strategist, a technical SEO architecture teardown, or scalable inbound pipeline, let's connect directly.
+      </p>
+    </header>
+
+    <!-- EXACT ELEKEN 2-COLUMN CONTACT ROW -->
+    <section class="subscribe-row" id="booking">
+
+      <!-- LEFT: TESTIMONIAL CARD & DIRECT REACH-OUT -->
+      <div class="slider-testimonail-wrap">
+        <div class="card-testim-wrap">
+          <svg class="quote-icon-svg" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="quote-text">
+            "They took the time to understand our business and brought significant value in helping us envision our product and ensure we are taking growth approaches that deliver great customer experiences."
+          </div>
+          <div class="quote-author">
+            <img src="https://cdn.prod.website-files.com/5e8b3356a5a8f5321855bbe7/68c94276e0835062c5bdb35d_img-avatar-08.webp" alt="Mathew Beechener" class="author-avatar" onerror="this.style.display='none'">
+            <div class="author-info">
+              <div class="author-name">Mathew Beechener</div>
+              <div class="author-title">Product Manager at Lexo AI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIRECT REACH OUT STRIP -->
+        <div class="direct-contacts-box">
+          <div class="direct-header">Direct Lines</div>
+          <div class="direct-pills-row">
+            <a href="mailto:sadiul.writes@gmail.com" class="direct-channel-btn">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span>sadiul.writes@gmail.com</span>
+            </a>
+            <a href="https://wa.me/8801744420669" target="_blank" rel="noopener noreferrer" class="direct-channel-btn">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.28-2.42 5.84a8.18 8.18 0 0 1-5.82 2.41c-1.45 0-2.88-.38-4.14-1.11l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.43c0-4.54 3.7-8.24 8.24-8.24zm4.56 11.58c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.56.13-.17.25-.65.81-.8 1-.15.19-.3.21-.55.09-.25-.13-1.07-.39-2.04-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.48-.61 1.69-1.19.21-.58.21-1.09.15-1.19-.06-.11-.23-.17-.48-.3z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://linkedin.com/in/sadiulalam" target="_blank" rel="noopener noreferrer" class="direct-channel-btn">
+              <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <div class="sla-badge">
+              <span class="sla-dot"></span>
+              <span>Will reach out within 48h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXACT ELEKEN FORM -->
+      <div class="subscribe-box">
+        <form id="eleken-contact-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group-row">
+            <div class="form-group-input">
+              <label for="FullName" class="contact-us-label">Full name</label>
+              <input id="FullName" name="FullName" placeholder="Your name" class="contact-us-input" required>
+            </div>
+            <div class="form-group-input">
+              <label for="Company" class="contact-us-label">Your company</label>
+              <input id="Company" name="Company" placeholder="Your company" class="contact-us-input" required>
+            </div>
+          </div>
+
+          <div class="form-group-input full">
+            <label for="Email" class="contact-us-label">E-mail</label>
+            <input id="Email" type="email" name="Email" placeholder="Your e-mail" class="contact-us-input" required>
+          </div>
+
+          <div class="form-group-input full">
+            <label for="Description" class="contact-us-label">How can we help you?</label>
+            <textarea id="Description" name="Description" placeholder="Tell us about your product…" class="contact-us-textarea" required></textarea>
+          </div>
+
+          <div class="form-group-input full">
+            <label for="CameFrom" class="contact-us-label">How did you hear about us?</label>
+            <select id="CameFrom" name="CameFrom" class="contact-us-select">
+              <option value="">-</option>
+              <option value="Clutch.co">Clutch.co</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Google / Search">Google / Search</option>
+              <option value="Referral">Referral / Recommendation</option>
+              <option value="ChatGPT / Perplexity">AI Engine (ChatGPT / Perplexity)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="submit-button-wrap">
+            <button type="submit" class="btn btn-primary submit-call-btn">
+              Proceed with call booking
+              <svg class="btn-arrow-icon" width="16" height="17" viewBox="0 0 16 17" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 8.5C2 8.91421 2.33579 9.25 2.75 9.25L11.4393 9.25L10.2197 10.4697C9.92678 10.7626 9.92678 11.2374 10.2197 11.5303C10.5126 11.8232 10.9874 11.8232 11.2803 11.5303L13.7803 9.03033C14.0732 8.73744 14.0732 8.26256 13.7803 7.96967L11.2803 5.46967C10.9874 5.17678 10.5126 5.17678 10.2197 5.46967C9.92678 5.76256 9.92678 6.23744 10.2197 6.53033L11.4393 7.75L2.75 7.75C2.33579 7.75 2 8.08579 2 8.5Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+
+          <div class="privacy-disclaimer">
+            By clicking on the button, you consent to the processing of personal data and agree to the site's <a href="#">Privacy Policy</a>.
+          </div>
+
+          <div id="form-success" class="form-success-box">
+            <div class="success-h">Thank you! Your inquiry has been received.</div>
+            <div class="success-p">Sadiul will reach out to schedule an introduction call within 48 business hours.</div>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- TRIAL CALL TO ACTION SECTION -->
+    <section class="section-wrap" id="trial">
+      <div class="trial-box">
+        <h2 class="trial-title">Test our SaaS design subscription on your own product</h2>
+        <p class="trial-desc">
+          Give us a part of your product that's underperforming. We'll dig into the users, evidence, and business goals, identify what we'd change and why, and start working on the solution. See on your own product what an experienced product designer adds on top of AI before committing to a subscription.
+        </p>
+        <a href="#booking" class="btn btn-primary" style="margin-bottom: 16px; font-size: 14px; padding: 12px 24px;">
+          Book a call
+          <svg class="btn-arrow-icon" width="16" height="17" viewBox="0 0 16 17" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 8.5C2 8.91421 2.33579 9.25 2.75 9.25L11.4393 9.25L10.2197 10.4697C9.92678 10.7626 9.92678 11.2374 10.2197 11.5303C10.5126 11.8232 10.9874 11.8232 11.2803 11.5303L13.7803 9.03033C14.0732 8.73744 14.0732 8.26256 13.7803 7.96967L11.2803 5.46967C10.9874 5.17678 10.5126 5.17678 10.2197 5.46967C9.92678 5.76256 9.92678 6.23744 10.2197 6.53033L11.4393 7.75L2.75 7.75C2.33579 7.75 2 8.08579 2 8.5Z" fill="currentColor"/></svg>
+        </a>
+        <div style="font-size: 13px; color: var(--body);">No long-term commitments. 3-day full money-back guarantee.</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 12px;">
+          <span class="brand-logo-long">Sadiul Alam</span>
+          <span class="brand-logo-short" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+        </div>
+        <p class="footer-desc">
+          Senior Organic Growth Strategist & Technical SEO Consultant engineering scalable inbound pipeline for B2B SaaS and venture-backed tech companies.
+        </p>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/in/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://x.com/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="X (Twitter)">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://github.com/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <a href="mailto:sadiul.writes@gmail.com" class="social-link" title="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="index.html#reasons">Organic Growth Strategy</a></li>
+          <li><a href="index.html#reasons">Content Production</a></li>
+          <li><a href="index.html#reasons">Technical SEO Architecture</a></li>
+          <li><a href="index.html#reasons">Content Operations & SOPs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Work</div>
+        <ul class="footer-links">
+          <li><a href="case-studies/">Case Studies</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="index.html#locations">Locations <span class="sub-tag">(Remote)</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Approach</div>
+        <ul class="footer-links">
+          <li><a href="eleken-styleguide.html#narrative">About Sadiul</a></li>
+          <li><a href="eleken-styleguide.html#philosophy">Work Philosophy</a></li>
+          <li><a href="eleken-styleguide.html#process">Work Process</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <div class="footer-bottom">
+      <div>&copy; 2026 Sadiul Alam. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Editorial Standard</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const success = document.getElementById('form-success');
+      form.reset();
+      success.classList.add('active');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>

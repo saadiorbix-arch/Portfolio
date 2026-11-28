@@ -105,12 +105,45 @@
     }
 
     .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: opacity 0.15s;
+    }
+
+    .brand-logo:hover {
+      opacity: 0.75;
+    }
+
+    .brand-logo-mark {
+      display: inline-flex;
+      align-items: center;
       font-family: var(--font-heading);
-      font-size: 24px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand-logo-mark .anthropic-slash {
+      display: inline-block;
+      height: 17px;
+      width: auto;
+      margin-left: 2px;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+
+    .brand-logo-name {
+      font-family: var(--font-heading);
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.64px;
       color: var(--ink);
-      text-decoration: none;
+      line-height: 1;
     }
 
     .nav-links {
@@ -1722,7 +1755,10 @@
 
     <!-- Site Navigation -->
     <nav class="site-nav">
-      <a href="#" class="brand-logo">eleken</a>
+      <a href="#" class="brand-logo" aria-label="Sadiul Alam">
+        <span class="brand-logo-mark" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+        <span class="brand-logo-name">Sadiul Alam</span>
+      </a>
       <div class="nav-links">
         <a href="#metrics" class="nav-link">Case studies</a>
         <a href="#narrative" class="nav-link">Why us</a>
@@ -2760,7 +2796,7 @@
           </div>
         </div>
         <div class="review-card">
-          <p class="review-quote">“During the project, we evolved from 0 to thousands of users with no marketing efforts, just product-led growth and word of mouth, which tells about the quality of Eleken's work.”</p>
+          <p class="review-quote">“During the project, we evolved from 0 to thousands of users with no marketing efforts, just product-led growth and word of mouth, which tells about the quality of our work.”</p>
           <div>
             <div class="review-author">David K.</div>
             <div class="review-role">CEO & Founder, NWORX</div>
@@ -3187,7 +3223,10 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div>
-        <div class="brand-logo" style="margin-bottom: 12px;">eleken</div>
+        <div class="brand-logo" style="margin-bottom: 12px;">
+          <span class="brand-logo-mark" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+          <span class="brand-logo-name">Sadiul Alam</span>
+        </div>
         <p style="color: var(--body); font-size: 13px; max-width: 280px;">Pragmatic UI/UX design agency exclusively dedicated to B2B SaaS software.</p>
       </div>
       <div>
