@@ -9,3 +9,7 @@ RewriteRule ^ - [L]
 # Clean URL for .html files (e.g. /nav -> nav.html)
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.*)/?$ $1.html [L]
+
+# Keep dev files out of the public site
+RedirectMatch 404 ^/_dev(/|$)
+RedirectMatch 404 ^/\.git
