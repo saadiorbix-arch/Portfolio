@@ -1747,6 +1747,350 @@
       margin: 0;
     }
 
+  
+    /* === NAV & FOOTER SKELETON (DESKTOP / TABLET / MOBILE) === */
+    .site-header {
+      margin-bottom: 72px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .site-header .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.15s;
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav-link:hover {
+      opacity: 0.6;
+    }
+    .nav-link[aria-current="page"] {
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .nav-chevron {
+      transition: transform 0.15s ease;
+    }
+    .nav-dropdown-trigger[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+    .nav-dropdown-list {
+      position: absolute;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline;
+      inset: auto;
+      height: auto;
+      inline-size: max-content;
+      min-inline-size: 11rem;
+      margin-block-start: 0.5rem;
+      padding: 8px;
+      list-style: none;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(29, 30, 34, 0.08);
+      overflow: visible;
+    }
+    .nav-dropdown-list::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 100%;
+      block-size: 0.5rem;
+    }
+    .nav-dropdown-list:not(:is(:popover-open, .\:popover-open)) {
+      display: none;
+    }
+    .nav-dropdown-list:is(:popover-open, .\:popover-open) {
+      display: grid;
+      gap: 2px;
+    }
+    @supports not (position-area: block-end) {
+      .nav-dropdown-list {
+        position: fixed;
+        margin: 0;
+      }
+    }
+    .nav-dropdown-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s;
+    }
+    .nav-dropdown-link:hover,
+    .nav-dropdown-link[aria-current="page"] {
+      background-color: var(--canvas);
+    }
+    .nav-dropdown-link[aria-current="page"] {
+      font-weight: 600;
+    }
+    .nav-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-link:focus-visible,
+    .nav-dropdown-trigger:focus-visible,
+    .nav-dropdown-link:focus-visible,
+    .nav-menu-btn:focus-visible,
+    .nav-drawer-close:focus-visible,
+    .nav-drawer-link:focus-visible,
+    .nav-drawer-sublink:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Tablet (641px - 960px): compact bar */
+    @media (max-width: 960px) {
+      .site-header .nav-links {
+        display: none;
+      }
+      .nav-menu-btn {
+        display: inline-flex;
+      }
+    }
+    /* Mobile (<= 640px): Logo + Hamburger only in top bar */
+    @media (max-width: 640px) {
+      .site-header {
+        margin-bottom: 48px;
+      }
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    /* Mobile / Tablet Navigation Drawer (<dialog> + scroll-snap) */
+    .nav-drawer {
+      --drawer-width: min(20rem, 82dvw, 100dvw - 24px);
+      --drawer-backdrop: 0;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      overflow: visible;
+    }
+    .nav-drawer::backdrop {
+      background: #1d1e22;
+      opacity: calc(var(--drawer-backdrop) / 2);
+    }
+    .nav-drawer-scroller {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--drawer-width) 100%;
+      overflow-x: scroll;
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+    .nav-drawer-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-drawer-scroller {
+        scroll-behavior: smooth;
+      }
+    }
+    .nav-drawer-scroller::after {
+      content: '';
+      scroll-snap-align: end;
+      scroll-initial-target: nearest;
+    }
+    .nav-drawer-sheet {
+      display: flex;
+      flex-direction: column;
+      height: 100svh;
+      background: var(--canvas);
+      color: var(--ink);
+      padding: 20px 24px 32px;
+      overflow-y: auto;
+      scroll-snap-align: start;
+      scrollbar-width: none;
+      border-right: 1px solid var(--border);
+    }
+    @supports (animation-timeline: scroll()) {
+      .nav-drawer {
+        timeline-scope: --drawer-fade;
+        animation: fade-nav-drawer-backdrop linear both;
+        animation-timeline: --drawer-fade;
+      }
+      .nav-drawer-scroller {
+        scroll-timeline: --drawer-fade x;
+      }
+      @keyframes fade-nav-drawer-backdrop {
+        0% { --drawer-backdrop: 1; }
+        100% { --drawer-backdrop: 0; }
+      }
+    }
+    .nav-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+    .nav-drawer-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+    .nav-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 8px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .nav-drawer-link:hover,
+    .nav-drawer-link[aria-current="page"] {
+      background: var(--white);
+    }
+    .nav-drawer-disclosure[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+    .nav-drawer-sublist {
+      list-style: none;
+      padding: 4px 0 8px 16px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-drawer-sublist[hidden] {
+      display: none;
+    }
+    .nav-drawer-sublink {
+      display: block;
+      padding: 9px 10px;
+      font-size: 14.5px;
+      color: var(--body);
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .nav-drawer-sublink:hover,
+    .nav-drawer-sublink[aria-current="page"] {
+      color: var(--ink);
+      background: var(--white);
+    }
+    .nav-drawer-footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .nav-drawer-cta {
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (forced-colors: active) {
+      .nav-link[aria-current="page"] {
+        text-decoration: underline;
+      }
+    }
+
+    /* Footer Responsive Skeleton: 4-col Desktop -> Brand+3-col Tablet -> Stacked Mobile */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 48px;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 991px) {
+      footer.site-footer {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      footer.site-footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 600px) {
+      footer.site-footer {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1754,20 +2098,90 @@
   <div class="container">
 
     <!-- Site Navigation -->
-    <nav class="site-nav">
-      <a href="#" class="brand-logo" aria-label="Sadiul Alam">
-        <span class="brand-logo-mark" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
-        <span class="brand-logo-name">Sadiul Alam</span>
-      </a>
-      <div class="nav-links">
-        <a href="#metrics" class="nav-link">Case studies</a>
-        <a href="#narrative" class="nav-link">Why us</a>
-        <a href="#reasons" class="nav-link">Services</a>
-        <a href="pricing.html" class="nav-link">Pricing</a>
-        <a href="blog.html" class="nav-link">Blog</a>
-        <a href="#contact" class="btn btn-primary">Get started</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" class="brand-logo" aria-label="Sadiul Alam">
+          <span class="brand-logo-long">Sadiul Alam</span>
+          <span class="brand-logo-short" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+        </a>
+        <div class="nav-links">
+          <a href="/case-studies" class="nav-link">Case Studies</a>
+          <a href="/services" class="nav-link">Services</a>
+          <div class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-link nav-dropdown-trigger"
+              aria-expanded="false"
+              aria-controls="resources-menu"
+              popovertarget="resources-menu"
+            >
+              <span>Resources</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul id="resources-menu" class="nav-dropdown-list" popover="auto">
+              <li><a href="/blogs" class="nav-dropdown-link">Blogs</a></li>
+              <li><a href="/tools" class="nav-dropdown-link">Free Tools</a></li>
+            </ul>
+          </div>
+          <a href="/about" class="nav-link">About</a>
+        </div>
+        <div class="nav-actions">
+          <a href="/contact" class="btn btn-primary nav-cta">Contact</a>
+          <button
+            type="button"
+            id="nav-drawer-open"
+            class="nav-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation menu">
+      <div class="nav-drawer-scroller">
+        <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+          <div class="nav-drawer-header">
+            <a href="/" class="brand-logo" aria-label="Sadiul Alam">
+              <span class="brand-logo-long">Sadiul Alam</span>
+              <span class="brand-logo-short" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
+            </a>
+            <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close navigation menu" autofocus>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <ul class="nav-drawer-list">
+            <li><a href="/case-studies" class="nav-drawer-link">Case Studies</a></li>
+            <li><a href="/services" class="nav-drawer-link">Services</a></li>
+            <li class="nav-drawer-group">
+              <button type="button" class="nav-drawer-link nav-drawer-disclosure" aria-expanded="false" aria-controls="drawer-resources-list">
+                <span>Resources</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul id="drawer-resources-list" class="nav-drawer-sublist" hidden>
+                <li><a href="/blogs" class="nav-drawer-sublink">Blogs</a></li>
+                <li><a href="/tools" class="nav-drawer-sublink">Free Tools</a></li>
+              </ul>
+            </li>
+            <li><a href="/about" class="nav-drawer-link">About</a></li>
+          </ul>
+          <div class="nav-drawer-footer">
+            <a href="/contact" class="btn btn-primary nav-drawer-cta">Contact</a>
+          </div>
+        </nav>
       </div>
-    </nav>
+    </dialog>
 
     <!-- Hero Section -->
     <section class="hero-section">
@@ -3222,39 +3636,65 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <div>
+      <div class="footer-brand">
         <div class="brand-logo" style="margin-bottom: 12px;">
-          <span class="brand-logo-mark" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
-          <span class="brand-logo-name">Sadiul Alam</span>
+          <span class="brand-logo-long">Sadiul Alam</span>
+          <span class="brand-logo-short" aria-hidden="true">SA<svg class="anthropic-slash" viewBox="0 0 16 24"><path d="M9.57 24L0 0H5.25L14.82 24H9.57Z"/></svg></span>
         </div>
-        <p style="color: var(--body); font-size: 13px; max-width: 280px;">Pragmatic UI/UX design agency exclusively dedicated to B2B SaaS software.</p>
+        <p class="footer-desc">
+          Senior Organic Growth Strategist &amp; Technical SEO Consultant engineering scalable inbound pipeline for B2B SaaS and venture-backed tech companies.
+        </p>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/in/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://x.com/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="X (Twitter)" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://github.com/sadiulalam" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <a href="mailto:hello@sadiulalam.com" class="social-link" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
       </div>
-      <div>
+
+      <div class="footer-col">
         <div class="footer-col-title">Services</div>
         <ul class="footer-links">
-          <li><a href="#">Product Redesign</a></li>
-          <li><a href="#">MVP Design</a></li>
-          <li><a href="#">Team Extension</a></li>
-          <li><a href="#">Design Systems</a></li>
+          <li><a href="/services#ai-content-writing">AI-Accelerated Content Writing</a></li>
+          <li><a href="/services#content-audit-refresh">Content Audit &amp; Refresh</a></li>
         </ul>
       </div>
-      <div>
-        <div class="footer-col-title">Case Studies</div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Approach</div>
         <ul class="footer-links">
-          <li><a href="#">Datawisp ($3.6M)</a></li>
-          <li><a href="#">SEOCrawl (0→2K)</a></li>
-          <li><a href="#">NWORX (+200%)</a></li>
+          <li><a href="/case-studies">Case Studies</a></li>
+          <li><a href="/about">About Sadiul</a></li>
+          <li><a href="/#process">Work Process</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
-      <div>
-        <div class="footer-col-title">Offices</div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Resources</div>
         <ul class="footer-links">
-          <li><a href="#">Kyiv, Ukraine</a></li>
-          <li><a href="#">London, UK</a></li>
-          <li><a href="#">San Francisco, US</a></li>
+          <li><a href="/blogs">Blogs</a></li>
+          <li><a href="/tools">Free Tools</a></li>
         </ul>
       </div>
     </footer>
+
+    <div class="footer-bottom">
+      <div>&copy; 2026 Sadiul Alam. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/editorial-standard">Editorial Standard</a>
+      </div>
+    </div>
 
   </div>
 
@@ -3898,5 +4338,123 @@
     }
 
 </script>
+
+  <script>
+    (function () {
+      // Mark current page with aria-current="page"
+      const path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+      document.querySelectorAll('.site-header a[href], .nav-drawer a[href]').forEach((a) => {
+        const href = (a.getAttribute('href') || '').replace(/\/$/, '') || '/';
+        if (href === path || (href !== '/' && path.startsWith(href + '/'))) {
+          a.setAttribute('aria-current', 'page');
+        }
+      });
+
+      // Desktop Resources Dropdown (Popover + hover preview + anchor fallback)
+      const dropdown = document.querySelector('.nav-dropdown');
+      const trigger = document.querySelector('.nav-dropdown-trigger');
+      const menu = document.getElementById('resources-menu');
+      if (dropdown && trigger && menu) {
+        let hoverPreview = false;
+        const positionFallback = () => {
+          if (CSS.supports('position-area', 'block-end')) return;
+          const r = trigger.getBoundingClientRect();
+          const m = menu.getBoundingClientRect();
+          const top = (r.bottom + 8 + m.height > window.innerHeight) ? Math.max(8, r.top - m.height - 8) : r.bottom + 8;
+          const left = Math.max(8, Math.min(r.left, window.innerWidth - m.width - 8));
+          menu.style.top = top + 'px';
+          menu.style.left = left + 'px';
+        };
+        menu.addEventListener('toggle', (e) => {
+          const open = e.newState === 'open';
+          trigger.setAttribute('aria-expanded', String(open));
+          if (open) positionFallback();
+          else hoverPreview = false;
+        });
+        dropdown.addEventListener('pointerenter', (e) => {
+          if (window.matchMedia('(hover: hover)').matches && e.pointerType !== 'touch' && !menu.matches(':popover-open')) {
+            hoverPreview = true;
+            try { menu.showPopover({ source: trigger }); } catch (_) { menu.showPopover(); }
+          }
+        });
+        dropdown.addEventListener('pointerleave', () => {
+          if (hoverPreview && menu.matches(':popover-open')) {
+            hoverPreview = false;
+            menu.hidePopover();
+          }
+        });
+        trigger.addEventListener('click', (e) => {
+          if (hoverPreview) {
+            hoverPreview = false;
+            e.preventDefault();
+          }
+        });
+        dropdown.addEventListener('focusout', (e) => {
+          if (e.relatedTarget && !dropdown.contains(e.relatedTarget) && menu.matches(':popover-open')) {
+            menu.hidePopover();
+          }
+        });
+      }
+
+      // Mobile / Tablet Navigation Drawer (<dialog> + scroll-snap)
+      const drawer = document.getElementById('nav-drawer');
+      const openBtn = document.getElementById('nav-drawer-open');
+      const closeBtn = document.getElementById('nav-drawer-close');
+      if (drawer && openBtn && closeBtn) {
+        const scroller = drawer.querySelector('.nav-drawer-scroller');
+        const sheet = drawer.querySelector('.nav-drawer-sheet');
+
+        async function openDrawer() {
+          drawer.showModal();
+          if (!CSS.supports('scroll-initial-target', 'nearest')) {
+            scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          }
+          scroller.scrollTo({ left: 0, behavior: 'auto' });
+        }
+        function closeDrawer() {
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+        }
+        if (!CSS.supports('animation-timeline: scroll()')) {
+          scroller.addEventListener('scroll', () => {
+            const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / Math.max(1, sheet.offsetWidth)));
+            drawer.style.setProperty('--drawer-backdrop', ratio.toFixed(3));
+          });
+        }
+        const visibleThreshold = 1 / Math.max(320, window.innerWidth);
+        const observer = new IntersectionObserver((entries) => {
+          const entry = entries.at(-1);
+          if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+            drawer.close();
+            openBtn.setAttribute('aria-expanded', 'false');
+          } else if (entry.intersectionRatio >= 0.99) {
+            openBtn.setAttribute('aria-expanded', 'true');
+          }
+        }, { root: drawer, threshold: [visibleThreshold, 1] });
+        observer.observe(sheet);
+
+        openBtn.addEventListener('click', openDrawer);
+        closeBtn.addEventListener('click', closeDrawer);
+        drawer.addEventListener('click', (e) => {
+          if (!sheet.contains(e.target)) closeDrawer();
+        });
+        drawer.addEventListener('cancel', (e) => {
+          if (e.cancelable) {
+            e.preventDefault();
+            closeDrawer();
+          }
+        });
+        drawer.querySelectorAll('.nav-drawer-disclosure').forEach((btn) => {
+          const target = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!target) return;
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            target.hidden = expanded;
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
